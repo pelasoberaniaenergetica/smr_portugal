@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SMR em Portugal — Manifesto pela Soberania Energética</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e17;
+    --surface: #111827;
+    --card: #151e2e;
+    --border: #1e2d45;
+    --accent: #f0a500;
+    --accent2: #3b82f6;
+    --danger: #ef4444;
+    --text: #e8edf5;
+    --muted: #8898aa;
+    --highlight: rgba(240,165,0,0.08);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.75;
+    overflow-x: hidden;
+  }
+
+  /* Noise texture overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* ─── HEADER ─── */
+  header {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 6rem 2rem 4rem;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(240,165,0,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 80% 80%, rgba(59,130,246,0.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .atom-bg {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.04;
+    pointer-events: none;
+  }
+
+  .atom-bg svg {
+    width: min(900px, 100vw);
+    height: min(900px, 100vw);
+    animation: spin 120s linear infinite;
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  .label-top {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.2s;
+  }
+
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 7vw, 6rem);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    max-width: 900px;
+    opacity: 0;
+    animation: fadeUp 0.9s ease forwards 0.4s;
+  }
+
+  header h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .header-sub {
+    margin-top: 2rem;
+    font-size: 1.15rem;
+    font-weight: 300;
+    color: var(--muted);
+    max-width: 620px;
+    opacity: 0;
+    animation: fadeUp 1s ease forwards 0.6s;
+  }
+
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 2.5rem;
+    padding: 0.6rem 1.4rem;
+    background: rgba(240,165,0,0.1);
+    border: 1px solid rgba(240,165,0,0.3);
+    border-radius: 100px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    opacity: 0;
+    animation: fadeUp 1s ease forwards 0.8s;
+  }
+
+  .status-badge::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: pulse 2s ease infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0;
+    animation: fadeUp 1s ease forwards 1.2s;
+  }
+
+  .scroll-hint::after {
+    content: '';
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--muted), transparent);
+    animation: scrollLine 2s ease infinite;
+  }
+
+  @keyframes scrollLine {
+    0% { transform: scaleY(0); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+    50.01% { transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+
+  /* ─── BREAKING NEWS BANNER ─── */
+  .breaking {
+    position: relative;
+    background: linear-gradient(135deg, rgba(240,165,0,0.15), rgba(240,165,0,0.05));
+    border-top: 2px solid var(--accent);
+    border-bottom: 1px solid var(--border);
+    padding: 2.5rem 2rem;
+    overflow: hidden;
+  }
+
+  .breaking::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+    background: var(--accent);
+  }
+
+  .breaking-inner {
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  .breaking-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+  }
+
+  .breaking blockquote {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.2rem, 2.5vw, 1.65rem);
+    font-weight: 700;
+    font-style: italic;
+    line-height: 1.35;
+    color: var(--text);
+    margin-bottom: 1rem;
+  }
+
+  .breaking blockquote span {
+    color: var(--accent);
+  }
+
+  .breaking cite {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--muted);
+    font-style: normal;
+    letter-spacing: 0.05em;
+  }
+
+  /* ─── MAIN CONTENT ─── */
+  main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 2rem 6rem;
+  }
+
+  /* ─── SECTIONS ─── */
+  section {
+    margin-top: 5rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+  }
+
+  section:first-child {
+    border-top: none;
+  }
+
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, var(--border), transparent);
+  }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.01em;
+  }
+
+  h2 .hl {
+    color: var(--accent);
+  }
+
+  h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin: 2rem 0 0.75rem;
+    color: var(--text);
+  }
+
+  p {
+    margin-bottom: 1.25rem;
+    color: #c8d4e3;
+  }
+
+  p strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  /* ─── HIGHLIGHT BOX ─── */
+  .highlight-box {
+    background: var(--highlight);
+    border-left: 3px solid var(--accent);
+    padding: 1.5rem 2rem;
+    margin: 2rem 0;
+    border-radius: 0 8px 8px 0;
+  }
+
+  .highlight-box p {
+    margin: 0;
+    font-size: 1.05rem;
+    color: var(--text);
+  }
+
+  /* ─── INFO CARDS ─── */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.25rem;
+    margin: 2rem 0;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.75rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.25s, transform 0.25s;
+  }
+
+  .card:hover {
+    border-color: rgba(240,165,0,0.35);
+    transform: translateY(-3px);
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(to right, var(--accent), transparent);
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+
+  .card:hover::before { opacity: 1; }
+
+  .card-icon {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--text);
+  }
+
+  .card p {
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  /* ─── STATS ROW ─── */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin: 2.5rem 0;
+  }
+
+  .stat {
+    background: var(--card);
+    padding: 1.75rem;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 2.2rem;
+    font-weight: 500;
+    color: var(--accent);
+    display: block;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .stat-label {
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  /* ─── TIMELINE / COMPARISON ─── */
+  .compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+    margin: 2rem 0;
+  }
+
+  @media (max-width: 600px) {
+    .compare { grid-template-columns: 1fr; }
+  }
+
+  .compare-col {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+  }
+
+  .compare-col.bad {
+    border-color: rgba(239,68,68,0.25);
+  }
+
+  .compare-col.good {
+    border-color: rgba(240,165,0,0.3);
+  }
+
+  .compare-col h4 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .compare-col.bad h4 { color: var(--danger); }
+  .compare-col.good h4 { color: var(--accent); }
+
+  .compare-col ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .compare-col ul li {
+    font-size: 0.9rem;
+    color: #a0aec0;
+    padding-left: 1.2rem;
+    position: relative;
+    line-height: 1.5;
+  }
+
+  .compare-col.bad ul li::before {
+    content: '✗';
+    position: absolute;
+    left: 0;
+    color: var(--danger);
+    font-size: 0.8rem;
+  }
+
+  .compare-col.good ul li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 0.8rem;
+  }
+
+  /* ─── FOMO WARNING ─── */
+  .fomo-box {
+    background: linear-gradient(135deg, rgba(239,68,68,0.08), rgba(239,68,68,0.03));
+    border: 1px solid rgba(239,68,68,0.3);
+    border-radius: 12px;
+    padding: 2rem 2.25rem;
+    margin: 2rem 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .fomo-box::before {
+    content: '⚠';
+    position: absolute;
+    right: 1.5rem;
+    top: 1.5rem;
+    font-size: 3rem;
+    opacity: 0.07;
+  }
+
+  .fomo-box h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    color: #fc8181;
+    margin-bottom: 0.75rem;
+  }
+
+  .fomo-box p {
+    font-size: 0.95rem;
+    color: #e2a0a0;
+    margin: 0;
+  }
+
+  /* ─── TRANSPARENCY ─── */
+  .transparency {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2rem;
+    margin: 2rem 0;
+  }
+
+  .transparency h3 {
+    margin-top: 0;
+    font-size: 1.1rem;
+    color: var(--accent2);
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+  }
+
+  .challenge-item {
+    display: flex;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .challenge-item:last-child { border-bottom: none; }
+
+  .challenge-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--accent);
+    min-width: 2rem;
+    padding-top: 0.1rem;
+  }
+
+  .challenge-item strong {
+    display: block;
+    font-size: 0.95rem;
+    color: var(--text);
+    margin-bottom: 0.25rem;
+  }
+
+  .challenge-item p {
+    font-size: 0.87rem;
+    color: var(--muted);
+    margin: 0;
+    line-height: 1.55;
+  }
+
+  /* ─── CONSORTIUM ─── */
+  .consortium {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin: 1.5rem 0;
+  }
+
+  .consortium span {
+    background: rgba(59,130,246,0.1);
+    border: 1px solid rgba(59,130,246,0.25);
+    color: #93c5fd;
+    padding: 0.35rem 0.9rem;
+    border-radius: 100px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+
+  /* ─── GLOSSARY ─── */
+  .glossary {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .gloss-item {
+    display: grid;
+    grid-template-columns: 130px 1fr;
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  @media (max-width: 520px) {
+    .gloss-item { grid-template-columns: 1fr; gap: 0.5rem; }
+  }
+
+  .gloss-term {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+    padding-top: 0.15rem;
+  }
+
+  .gloss-def {
+    font-size: 0.9rem;
+    color: #a0aec0;
+    line-height: 1.6;
+  }
+
+  /* ─── SOURCES ─── */
+  .sources {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2rem;
+    margin-top: 2rem;
+  }
+
+  .source-item {
+    display: flex;
+    gap: 1rem;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--border);
+    align-items: flex-start;
+  }
+
+  .source-item:last-child { border-bottom: none; }
+
+  .source-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent2);
+    min-width: 1.5rem;
+    padding-top: 0.15rem;
+  }
+
+  .source-item p {
+    font-size: 0.84rem;
+    color: var(--muted);
+    margin: 0;
+    line-height: 1.55;
+  }
+
+  .source-item a {
+    color: var(--accent2);
+    text-decoration: none;
+  }
+
+  .source-item a:hover { text-decoration: underline; }
+
+  /* ─── CTA ─── */
+  .cta-section {
+    text-align: center;
+    padding: 5rem 2rem;
+    background: linear-gradient(135deg, rgba(240,165,0,0.06), rgba(59,130,246,0.04));
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    margin-top: 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: '⚛';
+    position: absolute;
+    font-size: 18rem;
+    opacity: 0.025;
+    right: -2rem;
+    bottom: -4rem;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .cta-section h2 {
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    margin-bottom: 1.25rem;
+  }
+
+  .cta-section p {
+    font-size: 1.05rem;
+    max-width: 600px;
+    margin: 0 auto 2.5rem;
+    color: var(--muted);
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: var(--accent);
+    color: #000;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 1rem 2.5rem;
+    border-radius: 100px;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 0 30px rgba(240,165,0,0.25);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 40px rgba(240,165,0,0.4);
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: transparent;
+    color: var(--text);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 1rem 2.5rem;
+    border-radius: 100px;
+    text-decoration: none;
+    border: 1px solid var(--border);
+    transition: transform 0.2s, border-color 0.2s, color 0.2s;
+  }
+
+  .btn-secondary:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent2);
+    color: #93c5fd;
+  }
+
+  .btn-disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  .btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+    align-items: center;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    text-align: center;
+    padding: 3rem 2rem;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── SCROLL REVEAL ─── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 700px) {
+    body { font-size: 16px; }
+    main { padding: 0 1.25rem 4rem; }
+    header { padding: 5rem 1.5rem 3rem; }
+  }
+
+  /* ─── PRINT ─── */
+  @media print {
+    body { background: white; color: black; }
+    .scroll-hint, .atom-bg { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── HERO ─── -->
+<header>
+  <div class="atom-bg" aria-hidden="true">
+    <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="200" cy="200" r="12" fill="#f0a500"/>
+      <ellipse cx="200" cy="200" rx="180" ry="60" fill="none" stroke="#f0a500" stroke-width="1.5"/>
+      <ellipse cx="200" cy="200" rx="180" ry="60" fill="none" stroke="#3b82f6" stroke-width="1" transform="rotate(60 200 200)"/>
+      <ellipse cx="200" cy="200" rx="180" ry="60" fill="none" stroke="#f0a500" stroke-width="1" transform="rotate(120 200 200)"/>
+    </svg>
+  </div>
+  <div class="label-top">Petição à Assembleia da República · Portugal 2026</div>
+  <h1>Portugal não pode<br>perder <em>este comboio</em></h1>
+  <p class="header-sub">Um manifesto pela adoção de Pequenos Reatores Modulares — a tecnologia que a Europa está agora a financiar, e que Portugal se recusa a discutir.</p>
+  <div class="status-badge">⚡ Petição aprovada — Já pode assinar na Assembleia da República</div>
+  <div class="scroll-hint">Ler</div>
+</header>
+
+<!-- ─── BREAKING NEWS ─── -->
+<div class="breaking">
+  <div class="breaking-inner">
+    <div class="breaking-tag">📡 10 de Março de 2026 · Cimeira Nuclear de Paris</div>
+    <blockquote>
+      "Foi um <span>erro estratégico</span> para a Europa virar as costas a uma fonte fiável, acessível e de baixas emissões de energia."
+    </blockquote>
+    <cite>— Ursula von der Leyen, Presidente da Comissão Europeia · Reuters / Bloomberg, 10 Mar 2026</cite>
+    <p style="margin-top:1rem; font-size:0.9rem; color:var(--muted); font-family:'JetBrains Mono',monospace; line-height:1.6;">
+      Na mesma cimeira, a Comissão anunciou uma garantia de <strong style="color:var(--accent)">€200 milhões</strong> para apoiar o investimento privado em SMR, com o objetivo de ter a tecnologia operacional na Europa <strong style="color:var(--accent)">até ao início dos anos 2030</strong>. A janela está aberta. Portugal está ausente do debate.
+    </p>
+  </div>
+</div>
+
+<!-- ─── MAIN ─── -->
+<main>
+
+  <!-- O PROBLEMA -->
+  <section class="reveal">
+    <div class="section-label">01 · O Problema</div>
+    <h2>A ilusão da <span class="hl">independência energética</span></h2>
+
+    <p>Portugal fez um caminho notável nas energias renováveis. Somos um dos países mais verdes da Europa e temos orgulho nisso. Mas existe uma meia-verdade perigosa que alimenta a narrativa oficial: <strong>a energia solar e eólica não são suficientes para manter o país a funcionar sozinhas.</strong></p>
+
+    <p>Quando o sol não brilha e o vento não sopra — e isso acontece, às vezes durante dias seguidos no inverno — Portugal liga as centrais a gás natural ou compra eletricidade a França e Espanha. Esse gás é importado. Esse preço é imposto pelo mercado internacional, que por sua vez responde a guerras, sanções e crises que não controlamos.</p>
+
+    <div class="highlight-box">
+      <p>Em abril de 2025, Espanha — o nosso principal fornecedor de eletricidade de backup — sofreu um <strong>apagão total da rede elétrica</strong> por excesso de dependência de renováveis sem capacidade de base estável. Uma chamada de atenção para toda a Península Ibérica.</p>
+    </div>
+
+    <p>Para a indústria pesada, os centros de dados e a economia digital que queremos atrair para Portugal, a instabilidade da rede não é uma inconveniência — é um fator de exclusão. Uma fábrica automóvel ou um data center não pode "esperar que o vento passe".</p>
+
+    <div class="stats">
+      <div class="stat">
+        <span class="stat-num">15%</span>
+        <span class="stat-label">quota nuclear na eletricidade da UE hoje (era 33% em 1990)</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">€241 mil M</span>
+        <span class="stat-label">investimento nuclear estimado que a Europa precisa até 2050 (PINC 2025)</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">€200 M</span>
+        <span class="stat-label">garantia europeia já aprovada para SMR — disponível para estados-membros</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- A SOLUÇÃO -->
+  <section class="reveal">
+    <div class="section-label">02 · A Solução</div>
+    <h2>O nuclear de hoje <span class="hl">não é Chernobyl</span></h2>
+
+    <p>Quando alguém diz "nuclear", o cérebro ainda vai a 1986 — o cogumelo radioativo, a zona de exclusão, as crianças. Essa reação é humana e compreensível. Mas é como recusar apanhar um avião porque o Wright Brothers uma vez caiu.</p>
+
+    <p>Os <strong>SMR — Pequenos Reatores Modulares</strong> — são uma geração inteiramente nova de tecnologia nuclear. Foram desenhados, desde a raiz, com uma filosofia radicalmente diferente das centrais gigantes do século XX:</p>
+
+    <div class="cards">
+      <div class="card">
+        <span class="card-icon">🏭</span>
+        <h4>Fabricados em fábrica</h4>
+        <p>Como aviões ou navios, são construídos em linha de montagem, não como protótipos únicos. Reduz custos e erros.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">⏱</span>
+        <h4>3 a 5 anos de construção</h4>
+        <p>Versus 15 a 20 anos para uma central tradicional. Menos tempo = menos juros acumulados = projeto economicamente viável.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🔒</span>
+        <h4>Segurança passiva</h4>
+        <p>Desligam-se sozinhos por física — sem necessidade de intervenção humana ou energia externa em caso de emergência.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">📦</span>
+        <h4>Modular e escalável</h4>
+        <p>Portugal pode começar com um módulo, gerar receita, e financiar o módulo seguinte com os lucros desse.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">☀️</span>
+        <h4>Complementa as renováveis</h4>
+        <p>Não substitui o solar e o eólico — garante a base estável que os torna viáveis, eliminando a dependência do gás.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">⚡</span>
+        <h4>Energia 24/7</h4>
+        <p>Independente do tempo, da estação e da hora do dia. É a única fonte de energia limpa verdadeiramente contínua.</p>
+      </div>
+    </div>
+
+    <p>A geração seguinte — os <strong>AMR (Reatores Modulares Avançados)</strong> — vai mais longe: usa como combustível o lixo radioativo das centrais antigas, transformando um problema histórico num recurso energético. Gera também calor industrial e hidrogénio verde, os combustíveis da próxima fase da industrialização europeia.</p>
+  </section>
+
+  <!-- O PARADOXO DO CUSTO -->
+  <section class="reveal">
+    <div class="section-label">03 · A Aritmética que Ninguém Explica</div>
+    <h2>Porque é que o <span class="hl">"caro"</span> pode sair mais barato</h2>
+
+    <p>O argumento mais repetido contra o nuclear é o custo inicial elevado. É verdade — o investimento de capital (CAPEX) de um SMR é significativo. Mas esta verdade, contada a meias, é uma mentira completa.</p>
+
+    <div class="compare">
+      <div class="compare-col bad">
+        <h4>❌ O que os críticos dizem</h4>
+        <ul>
+          <li>Solar é mais barato por MWh</li>
+          <li>Nuclear demora décadas a construir</li>
+          <li>O risco financeiro é insuportável</li>
+          <li>Renováveis são o futuro</li>
+        </ul>
+      </div>
+      <div class="compare-col good">
+        <h4>✓ O que não contam</h4>
+        <ul>
+          <li>Solar dura 20-25 anos; SMR dura 80 anos — é 4x reconstruir o parque</li>
+          <li>SMR: 3-5 anos. Gera receita muito mais cedo</li>
+          <li>Módulos faseados distribuem o risco como qualquer indústria</li>
+          <li>Renováveis sem base nuclear precisam de gás ou baterias caríssimas</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>O "imposto escondido" das baterias</h3>
+    <p>O custo do solar que vê nas notícias não inclui o custo de manter as luzes acesas quando o sol se põe. Para Portugal operar 100% renovável sem nuclear, precisaria de uma infraestrutura de baterias de escala monumental. A Royal Society estimou em 2023 que armazenar 1 MWh em baterias de lítio pode custar duas a três vezes mais do que produzi-lo. No SMR, o armazenamento é o próprio reator — uma reserva de energia densa e constante.</p>
+
+    <h3>O seguro contra a inflação</h3>
+    <p>No solar e no eólico, se o preço do lítio ou do cobre disparar (como aconteceu), a sua fatura sobe. No nuclear, o combustível — urânio — representa <strong>menos de 10% do custo de operação</strong>. Mesmo que o preço do urânio duplique, o impacto na conta da luz é quase impercetível. É o único seguro real contra a volatilidade energética geopolítica.</p>
+  </section>
+
+  <!-- O FOMO - PERDER O COMBOIO -->
+  <section class="reveal">
+    <div class="section-label">04 · O Risco da Inação</div>
+    <h2>O comboio europeu está <span class="hl">a partir agora</span></h2>
+
+    <p>Este é o ponto que mais preocupa quem assina este manifesto — e é o argumento mais difícil de rebater a quem decide dizer "não" hoje.</p>
+
+    <div class="fomo-box">
+      <h4>⚠ O Cenário que Não Podemos Deixar Acontecer</h4>
+      <p>A Ministra do Ambiente e Energia, <strong>Maria da Graça Carvalho</strong>, disse em novembro de 2025 que o nuclear "não é adequado para um país como Portugal". Daqui a 5-10 anos, a paisagem energética europeia mudou, Portugal continua dependente do gás, e um novo governo — ou até o mesmo — decide finalmente investir em SMR. Mas os fundos europeus específicos para SMR já foram distribuídos pelos países que apostaram cedo. Já não existem incentivos. Portugal terá de recorrer às famosas <strong>Parcerias Público-Privadas</strong> — e ficará décadas a pagar rendas excessivas a investidores privados, tal como já aconteceu nas autoestradas, nos hospitais e nas PPP de energia anteriores.</p>
+    </div>
+
+    <p>Este não é um cenário hipotético. É o padrão histórico português. Chegamos sempre atrasados, pagamos sempre caro, e ficamos sempre dependentes de quem chegou primeiro.</p>
+
+    <p>A Comissão Europeia criou já um fundo de garantia de €200 milhões para SMR. A Polónia, a República Checa, a Estónia, a Bulgária estão a avançar. A Rolls-Royce, a GE-Hitachi e outros fabricantes estão a selecionar os primeiros parceiros nacionais. <strong>Esta janela não fica aberta para sempre.</strong></p>
+  </section>
+
+  <!-- O MODELO DE FINANCIAMENTO -->
+  <section class="reveal">
+    <div class="section-label">05 · O Modelo Financeiro</div>
+    <h2>Financiado pelo povo. <span class="hl">Gerido pelo Estado.</span> Lucros em Portugal.</h2>
+
+    <p>Este ponto é deliberadamente simples neste manifesto, porque <strong>não somos economistas</strong> — e dizemo-lo abertamente. A proposta que aqui apresentamos é uma direção, não um plano detalhado. Pedimos que especialistas em finanças públicas e soberania económica a desenvolvam com rigor.</p>
+
+    <p>A ideia central é esta: <strong>Portugal não deve repetir o modelo PPP</strong> que nos custou centenas de milhões em rendas a grupos privados nas autoestradas, hospitais e redes energéticas. Existe uma alternativa soberana.</p>
+
+    <div class="cards">
+      <div class="card">
+        <span class="card-icon">🏦</span>
+        <h4>Títulos do Tesouro dedicados</h4>
+        <p>O Estado emite obrigações específicas para este projeto. Os cidadãos portugueses que quiserem emprestam dinheiro ao Estado e recebem o retorno do investimento — que hoje vai para grupos privados.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🔄</span>
+        <h4>Modelo faseado e autossustentado</h4>
+        <p>O primeiro módulo SMR começa a gerar receita em 3-5 anos. Essa receita financia o módulo seguinte. O crescimento não depende de nova dívida perpétua.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🇵🇹</span>
+        <h4>Controlo público total</h4>
+        <p>Não entregamos o ativo estratégico a fundos de investimento. A energia produzida em solo português fica na esfera pública.</p>
+      </div>
+    </div>
+
+    <div class="highlight-box">
+      <p>Esta proposta de financiamento requer desenvolvimento técnico sério por economistas, juristas de finanças públicas e especialistas em dívida soberana. Este manifesto não tem essa pretensão. Tem a pretensão de colocar a questão na agenda política onde ela pertence.</p>
+    </div>
+  </section>
+
+  <!-- DESÍGNIO NACIONAL -->
+  <section class="reveal">
+    <div class="section-label">06 · Desígnio Nacional</div>
+    <h2>O projeto de coesão que <span class="hl">Portugal não teve</span></h2>
+
+    <p>Portugal já foi capaz de grandes projetos de construção nacional — as autoestradas dos anos 90, o Alqueva, a Expo 98. Mas faltou-nos sempre um projeto verdadeiramente industrial e científico que retivesse talento, criasse emprego de alto valor e posicionasse o país na fronteira tecnológica global.</p>
+
+    <p>A cadeia de valor dos SMR/AMR pode ser esse projeto. Não porque seja fácil — mas porque Portugal tem os ingredientes que raramente coincidem: <strong>universidades de engenharia de qualidade reconhecida internacionalmente, uma indústria metalomecânica e eletrotécnica competitiva, e uma posição geográfica estratégica na Europa Atlântica.</strong></p>
+
+    <h3>O consórcio que propomos</h3>
+    <div class="consortium">
+      <span>IST · Campus Nuclear (ITN)</span>
+      <span>FEUP</span>
+      <span>Univ. Coimbra</span>
+      <span>INEGI</span>
+      <span>INESC TEC</span>
+      <span>UA · UMinho · NOVA</span>
+      <span>Cluster Metalomecânico</span>
+      <span>Indústria Eletrotécnica</span>
+    </div>
+
+    <p>Da mesma forma que Portugal participa na cadeia de valor da indústria automóvel (Autoeuropa, Bosch, Continental) e aeroespacial (Embraer, Safran, OGMA) — fabricando componentes de precisão que são exportados para o mundo — podemos ambicionar o mesmo na cadeia nuclear. <strong>Componentes fabricados em Portugal, com engenharia portuguesa, exportados para as centrais que se estão a construir na Polónia, na República Checa, no Canadá, no Reino Unido.</strong></p>
+
+    <p>Isto cria o mercado de trabalho de alto valor que impede a emigração dos nossos melhores engenheiros — formados nos IST, FEUP, Coimbra, Minho, NOVA, a trabalhar para a vanguarda da física e da energia, mas em Portugal.</p>
+  </section>
+
+  <!-- TRANSPARÊNCIA -->
+  <section class="reveal">
+    <div class="section-label">07 · Transparência</div>
+    <h2>Os <span class="hl">desafios reais</span> que não escondemos</h2>
+
+    <p>Um manifesto honesto não pode existir sem reconhecer os obstáculos reais. Estes são os nossos, pela ordem que consideramos mais relevante:</p>
+
+    <div class="transparency">
+      <h3>// Desafios que Portugal terá de superar</h3>
+
+      <div class="challenge-item">
+        <span class="challenge-num">01</span>
+        <div>
+          <strong>Dependência tecnológica inicial</strong>
+          <p>Portugal não tem tecnologia própria de reatores. A fase inicial dependerá de parceiros como Rolls-Royce, GE-Hitachi, NuScale ou equivalentes. A soberania constrói-se na operação, manutenção e integração progressiva de componentes nacionais — não no arranque.</p>
+        </div>
+      </div>
+
+      <div class="challenge-item">
+        <span class="challenge-num">02</span>
+        <div>
+          <strong>Barreira regulatória — construir do zero</strong>
+          <p>Portugal não tem quadro jurídico para energia nuclear civil. Será necessário capacitar a APA ou criar uma autoridade independente. Países como a Polónia e a Estónia estão neste processo agora — é trabalhoso, mas está a ser feito.</p>
+        </div>
+      </div>
+
+      <div class="challenge-item">
+        <span class="challenge-num">03</span>
+        <div>
+          <strong>Custos reais ainda em projeção</strong>
+          <p>Os prazos de 3-5 anos e os modelos de custo dos SMR são baseados em produção industrial em série ("nth-of-a-kind"). O único grande projeto SMR ocidental cancelado — NuScale nos EUA em 2023 — viu os custos subirem 75% antes do cancelamento. Não podemos fingir que o risco de execução é zero. Pode ser gerido; não pode ser ignorado.</p>
+        </div>
+      </div>
+
+      <div class="challenge-item">
+        <span class="challenge-num">04</span>
+        <div>
+          <strong>Gestão de resíduos</strong>
+          <p>Embora o volume seja minúsculo face à energia produzida, e os AMR reciclem combustível usado, Portugal terá de decidir sobre armazenamento geológico nacional ou participação em repositórios europeus partilhados. Tema que exige transparência total com as populações.</p>
+        </div>
+      </div>
+
+      <div class="challenge-item">
+        <span class="challenge-num">05</span>
+        <div>
+          <strong>Aceitação social e literacia nuclear</strong>
+          <p>Décadas de narrativa anti-nuclear criaram um senso comum que não corresponde à tecnologia de 2026. Uma campanha séria de literacia científica é indispensável — e é diferente de propaganda. Os factos, explicados com honestidade, fazem o trabalho.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GLOSSÁRIO -->
+  <section class="reveal">
+    <div class="section-label">08 · Glossário</div>
+    <h2>Para quem <span class="hl">quer perceber</span> o que estamos a falar</h2>
+    <p>Energia nuclear tem demasiados acrónimos. Aqui está o essencial, sem jargão desnecessário:</p>
+
+    <div class="glossary">
+      <div class="gloss-item">
+        <div class="gloss-term">SMR</div>
+        <div class="gloss-def"><strong>Small Modular Reactor</strong> — Pequeno Reator Modular. Reatores de potência reduzida (tipicamente 50-300 MW), fabricados em fábrica e montados no local. A maioria usa água comum purificada como refrigerante — a tecnologia mais madura e testada da indústria nuclear.</div>
+      </div>
+      <div class="gloss-item">
+        <div class="gloss-term">AMR</div>
+        <div class="gloss-def"><strong>Advanced Modular Reactor</strong> — Reatores de 4ª geração que usam refrigerantes alternativos (sais fundidos, metal líquido). Podem usar como combustível o lixo nuclear das centrais antigas. Estão em fase de desenvolvimento avançado em vários países.</div>
+      </div>
+      <div class="gloss-item">
+        <div class="gloss-term">LCOE</div>
+        <div class="gloss-def"><strong>Levelized Cost of Energy</strong> — Custo médio de gerar eletricidade por uma fonte ao longo de toda a sua vida útil. Permite comparar diferentes tecnologias. Atenção: não inclui custos de rede, backup e armazenamento — o que favorece artificialmente as renováveis intermitentes nas comparações simplistas.</div>
+      </div>
+      <div class="gloss-item">
+        <div class="gloss-term">Baseload</div>
+        <div class="gloss-def"><strong>Energia de Base</strong> — A quantidade mínima de energia que uma rede elétrica deve fornecer de forma contínua, 24 horas por dia, independentemente do tempo. As renováveis não fornecem baseload. O nuclear sim.</div>
+      </div>
+      <div class="gloss-item">
+        <div class="gloss-term">CAPEX</div>
+        <div class="gloss-def"><strong>Capital Expenditure</strong> — Investimento inicial de construção. O nuclear tem CAPEX alto mas duração de 80 anos. O solar tem CAPEX baixo mas duração de 20-25 anos. Comparar apenas o CAPEX sem o ciclo de vida completo é uma ilusão estatística.</div>
+      </div>
+      <div class="gloss-item">
+        <div class="gloss-term">PPP</div>
+        <div class="gloss-def"><strong>Parceria Público-Privada</strong> — Modelo de financiamento em que o Estado convida privados a construir e operar infraestruturas em troca de rendas garantidas. Em Portugal, este modelo teve custos excessivos para o erário público nas autoestradas, hospitais e setor energético.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FONTES -->
+  <section class="reveal">
+    <div class="section-label">09 · Fontes e Referências</div>
+    <h2>Os dados em que <span class="hl">nos baseamos</span></h2>
+    <p>Todas as afirmações factuais deste manifesto têm fonte verificável. A transparência é inegociável.</p>
+
+    <div class="sources">
+      <div class="source-item">
+        <span class="source-num">1</span>
+        <p><strong>Von der Leyen, Cimeira Nuclear de Paris</strong> — Reuters / Bloomberg, 10 Mar 2026. Declaração: "Foi um erro estratégico para a Europa virar as costas a uma fonte fiável, acessível e de baixas emissões." Anúncio da garantia de €200M para SMR via ETS. <a href="https://www.bloomberg.com/news/articles/2026-03-10/eu-made-a-mistake-in-phasing-out-nuclear-von-der-leyen-says" target="_blank" rel="noopener">Bloomberg →</a></p>
+      </div>
+      <div class="source-item">
+        <span class="source-num">2</span>
+        <p><strong>IEA & NEA — "Projected Costs of Generating Electricity" (2020)</strong>. Relatório de referência para custos comparativos de geração nuclear e renovável. Agência Internacional de Energia / Agência de Energia Nuclear da OCDE.</p>
+      </div>
+      <div class="source-item">
+        <span class="source-num">3</span>
+        <p><strong>Lazard LCOE Analysis v18.0 (2025)</strong>. Análise anual de referência sobre competitividade de custos de geração. Conclui que solar e eólico são a geração nova mais barata, mas que sistemas diversificados com nuclear são necessários para estabilidade de rede.</p>
+      </div>
+      <div class="source-item">
+        <span class="source-num">4</span>
+        <p><strong>OCDE NEA — "The Costs of Decarbonisation: System Costs with High Shares of Nuclear and Renewables" (2019)</strong>. Demonstra como o custo total do sistema elétrico aumenta significativamente sem base nuclear estável.</p>
+      </div>
+      <div class="source-item">
+        <span class="source-num">5</span>
+        <p><strong>Royal Society — "Energy Storage" (2023)</strong>. Analisa a inviabilidade económica de cobrir intermitência sazonal com baterias. Confirma custo de armazenamento de 2-3x o custo de geração para baterias de lítio.</p>
+      </div>
+      <div class="source-item">
+        <span class="source-num">6</span>
+        <p><strong>Comissão Europeia PINC 2025</strong> — "Nuclear Illustrative Programme". Estima necessidade de €241 mil milhões de investimento nuclear na UE até 2050 para atingir neutralidade carbónica.</p>
+      </div>
+      <div class="source-item">
+        <span class="source-num">7</span>
+        <p><strong>NuScale / UAMPS — Cancelamento 2023</strong>. O projeto SMR mais avançado do ocidente foi cancelado após os custos subirem de $5,3 para $9,3 mil milhões (+75%) e o preço por MWh de $55 para $89 (+53%). Caso de estudo obrigatório para qualquer análise honesta. <em>(Citado por transparência — não invalida a tecnologia SMR, mas exige gestão rigorosa de riscos de execução.)</em></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta-section reveal">
+    <div class="label-top" style="opacity:1; animation:none; margin-bottom:1.5rem;">Junte-se ao manifesto</div>
+    <h2>Portugal tem de <em style="color:var(--accent)">escolher</em><br>o que quer ser em 2050</h2>
+    <p>Não é uma escolha entre nuclear e renovável. É uma escolha entre soberania e dependência. Entre chegar a tempo ao comboio ou ficar a ver partir.</p>
+    <div class="btn-group">
+      <a href="http://participacao.parlamento.pt/initiatives/6003" target="_blank" rel="noopener" class="btn-primary">
+        ⚛ Assinar a Petição
+      </a>
+      <a href="https://pelasoberaniaenergetica.substack.com/p/smr-portugal-o-manifesto-pela-soberania" target="_blank" rel="noopener" class="btn-secondary">
+        ✉ Acompanhar & Comentar
+      </a>
+    </div>
+    <p style="margin-top:1.75rem; font-size:0.78rem; font-family:'JetBrains Mono',monospace; color:var(--muted); line-height:1.8;">
+      Petição aprovada pela Assembleia da República · Aberta para assinaturas<br>
+      Subscreve o Substack para acompanhar as novidades
+    </p>
+  </div>
+
+</main>
+
+<footer>
+  <p>© 2026 · Pela Soberania Energética · pelasoberaniaenergetica.substack.com</p>
+  <p style="margin-top:0.5rem; opacity:0.6;">Este manifesto é um documento de cidadania. Pode ser partilhado livremente.</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
